@@ -1,0 +1,565 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .progress {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-size: 21px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .choice-button {
+            padding: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: white;
+            min-height: 100px;
+            transition: all 0.3s ease;
+        }
+
+        .choice-button:nth-child(1) {
+            background: linear-gradient(135deg, #667eea 0%, #5568d3 100%);
+        }
+
+        .choice-button:nth-child(2) {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .choice-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .completion-screen {
+            text-align: center;
+        }
+
+        .completion-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .completion-text {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .button-group button {
+            flex: 1;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-results {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .button-group button:hover {
+            transform: translateY(-3px);
+        }
+
+        .results-list {
+            text-align: left;
+            margin: 30px 0;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .result-item {
+            background: #f0f0f0;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-item h4 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .result-item p {
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .result-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+    
+
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>밸런스 게임</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .progress {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-size: 21px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .choice-button {
+            padding: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: white;
+            min-height: 100px;
+            transition: all 0.3s ease;
+        }
+
+        .choice-button:nth-child(1) {
+            background: linear-gradient(135deg, #667eea 0%, #5568d3 100%);
+        }
+
+        .choice-button:nth-child(2) {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .choice-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .completion-screen {
+            text-align: center;
+        }
+
+        .completion-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .completion-text {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .button-group button {
+            flex: 1;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-results {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .button-group button:hover {
+            transform: translateY(-3px);
+        }
+
+        .results-list {
+            text-align: left;
+            margin: 30px 0;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .result-item {
+            background: #f0f0f0;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-item h4 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .result-item p {
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .result-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 게임 화면 -->
+        <div id="gameScreen">
+            <div class="progress" id="progress">1 / 10</div>
+            <div class="question" id="question"></div>
+            <div class="buttons-container">
+                <button class="choice-button" id="button1" type="button"></button>
+                <button class="choice-button" id="button2" type="button"></button>
+            </div>
+        </div>
+
+        <!-- 완료 화면 -->
+        <div id="completionScreen" class="hidden">
+            <div class="completion-icon">🎉</div>
+            <div class="completion-text">완료!</div>
+            <p style="color: #666; margin-bottom: 30px;">모든 질문이 끝났습니다!</p>
+            <div class="button-group">
+                <button class="btn-results" type="button" id="resultBtn">결과 보기</button>
+                <button class="btn-restart" type="button" id="restartBtn1">다시 하기</button>
+            </div>
+        </div>
+
+        <!-- 결과 화면 -->
+        <div id="resultsScreen" class="hidden">
+            <div class="result-title">당신의 선택</div>
+            <div class="results-list" id="resultsList"></div>
+            <div class="button-group">
+                <button class="btn-results" type="button" id="backBtn">돌아가기</button>
+                <button class="btn-restart" type="button" id="restartBtn2">다시 시작</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { question: "1억 원 지금 vs 10억 원 1년 뒤", option1: "1억 원 지금", option2: "10억 원 1년 뒤" },
+            { question: "월급 5천만 (야근 12시간) vs 월급 2천만 (정시퇴근)", option1: "5천만 야근", option2: "2천만 자유" },
+            { question: "물가↑50% 월급도↑50% vs 현재 그대로", option1: "물가·월급 인상", option2: "현재 유지" },
+            { question: "주식 50% 성공 (실패시 0원) vs 은행 이자 1억 확정", option1: "주식 도전", option2: "안정적 이자" },
+            { question: "월 100만 (감시받음) vs 월 30만 (자유)", option1: "100만 감시", option2: "30만 자유" },
+            { question: "10억 빚+월 5천만 vs 빚없음+월 1천만", option1: "높은 빚·높은 월급", option2: "빚없음·낮은월급" },
+            { question: "CEO 10억 (수명-10년) vs 평사원 4천만 (편함)", option1: "CEO 도전", option2: "평사원 편함" },
+            { question: "암호화폐 50% 성공 vs 펀드 5% 확정", option1: "암호화폐", option2: "펀드 안정" },
+            { question: "명품옷 (저축0) vs 저가옷 (월500만 저축)", option1: "명품 소비", option2: "저축 중심" },
+            { question: "지금 부자 (나라 경제 나빠짐) vs 빈곤 (나라 번영)", option1: "개인 부자", option2: "나라 번영" }
+        ];
+
+        let currentQuestion = 0;
+        let answers = [];
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('progress').textContent = `${currentQuestion + 1} / 10`;
+            document.getElementById('question').textContent = q.question;
+            document.getElementById('button1').textContent = q.option1;
+            document.getElementById('button2').textContent = q.option2;
+        }
+
+        function nextQuestion(choice) {
+            answers.push({
+                question: questions[currentQuestion].question,
+                answer: choice === 0 ? questions[currentQuestion].option1 : questions[currentQuestion].option2
+            });
+
+            currentQuestion++;
+
+            if (currentQuestion < 10) {
+                loadQuestion();
+            } else {
+                showCompletion();
+            }
+        }
+
+        function showCompletion() {
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('completionScreen').classList.remove('hidden');
+        }
+
+        function showResults() {
+            document.getElementById('completionScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            let html = '';
+            answers.forEach((answer, index) => {
+                html += `
+                    <div class="result-item">
+                        <h4>질문 ${index + 1}</h4>
+                        <p>선택: ${answer.answer}</p>
+                    </div>
+                `;
+            });
+            document.getElementById('resultsList').innerHTML = html;
+        }
+
+        function goBack() {
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('completionScreen').classList.remove('hidden');
+        }
+
+        function restartGame() {
+            currentQuestion = 0;
+            answers = [];
+            document.getElementById('gameScreen').classList.remove('hidden');
+            document.getElementById('completionScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.add('hidden');
+            loadQuestion();
+        }
+
+        // 이벤트 리스너 추가
+        document.getElementById('button1').addEventListener('click', function() {
+            nextQuestion(0);
+        });
+
+        document.getElementById('button2').addEventListener('click', function() {
+            nextQuestion(1);
+        });
+
+        document.getElementById('resultBtn').addEventListener('click', showResults);
+        document.getElementById('restartBtn1').addEventListener('click', restartGame);
+        document.getElementById('backBtn').addEventListener('click', goBack);
+        document.getElementById('restartBtn2').addEventListener('click', restartGame);
+
+        // 초기 로드
+        loadQuestion();
+    </script>
+</body>
+</html>
+
+
+
+							<script>
+                            	
+        const questions = [
+            { question: "1억 원 지금 vs 10억 원 1년 뒤", option1: "1억 원 지금", option2: "10억 원 1년 뒤" },
+            { question: "월급 5천만 (야근 12시간) vs 월급 2천만 (정시퇴근)", option1: "5천만 야근", option2: "2천만 자유" },
+            { question: "물가↑50% 월급도↑50% vs 현재 그대로", option1: "물가·월급 인상", option2: "현재 유지" },
+            { question: "주식 50% 성공 (실패시 0원) vs 은행 이자 1억 확정", option1: "주식 도전", option2: "안정적 이자" },
+            { question: "월 100만 (감시받음) vs 월 30만 (자유)", option1: "100만 감시", option2: "30만 자유" },
+            { question: "10억 빚+월 5천만 vs 빚없음+월 1천만", option1: "높은 빚·높은 월급", option2: "빚없음·낮은월급" },
+            { question: "CEO 10억 (수명-10년) vs 평사원 4천만 (편함)", option1: "CEO 도전", option2: "평사원 편함" },
+            { question: "암호화폐 50% 성공 vs 펀드 5% 확정", option1: "암호화폐", option2: "펀드 안정" },
+            { question: "명품옷 (저축0) vs 저가옷 (월500만 저축)", option1: "명품 소비", option2: "저축 중심" },
+            { question: "지금 부자 (나라 경제 나빠짐) vs 빈곤 (나라 번영)", option1: "개인 부자", option2: "나라 번영" }
+        ];
+
+        let currentQuestion = 0;
+        let answers = [];
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('progress').textContent = `${currentQuestion + 1} / 10`;
+            document.getElementById('question').textContent = q.question;
+            document.getElementById('button1').textContent = q.option1;
+            document.getElementById('button2').textContent = q.option2;
+        }
+
+        function nextQuestion(choice) {
+            answers.push({
+                question: questions[currentQuestion].question,
+                answer: choice === 0 ? questions[currentQuestion].option1 : questions[currentQuestion].option2
+            });
+
+            currentQuestion++;
+
+            if (currentQuestion < 10) {
+                loadQuestion();
+            } else {
+                showCompletion();
+            }
+        }
+
+        function showCompletion() {
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('completionScreen').classList.remove('hidden');
+        }
+
+        function showResults() {
+            document.getElementById('completionScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            let html = '';
+            answers.forEach((answer, index) => {
+                html += `
+                    <div class="result-item">
+                        <h4>질문 ${index + 1}</h4>
+                        <p>선택: ${answer.answer}</p>
+                    </div>
+                `;
+            });
+            document.getElementById('resultsList').innerHTML = html;
+        }
+
+        function goBack() {
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('completionScreen').classList.remove('hidden');
+        }
+
+        function restartGame() {
+            currentQuestion = 0;
+            answers = [];
+            document.getElementById('gameScreen').classList.remove('hidden');
+            document.getElementById('completionScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.add('hidden');
+            loadQuestion();
+        }
+
+        // 이벤트 리스너 추가
+        document.getElementById('button1').addEventListener('click', function() {
+            nextQuestion(0);
+        });
+
+        document.getElementById('button2').addEventListener('click', function() {
+            nextQuestion(1);
+        });
+
+        document.getElementById('resultBtn').addEventListener('click', showResults);
+        document.getElementById('restartBtn1').addEventListener('click', restartGame);
+        document.getElementById('backBtn').addEventListener('click', goBack);
+        document.getElementById('restartBtn2').addEventListener('click', restartGame);
+
+        // 초기 로드
+        loadQuestion();
+    
+
+							</script>
+                        </body>
+                        </html>
+                    
